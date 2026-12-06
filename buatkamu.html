@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc3a0);
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+.heart {
+    font-size: 75px;
+    animation: heartbeat 1s infinite;
+}
+
+h1 {
+    margin: 15px 0;
+    font-size: 30px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4f81;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe4ed;
+}
+
+#pesan {
+    display: none;
+    margin-top: 25px;
+    animation: muncul 1s;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    animation: naik linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes muncul {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>Hai</h1>
+
+    <p>
+        Aku punya sesuatu buat kamu...
+        <br>
+        Mungkin sederhana, tapi dibuat
+        khusus untuk seseorang yang spesial.
+    </p>
+
+    <button onclick="bukaPesan()">
+        Klik Aku ❤️
+    </button>
+
+    <div id="pesan">
+        <h2>For You ❤️</h2>
+        <p>
+            Terima kasih sudah hadir dalam hidupku.
+            Kamu adalah salah satu alasan
+            aku bisa tersenyum setiap hari dan menghiburku disaat 
+            aku sendirian.
+            <br><br>
+            Aku mungkin bukan orang yang sempurna,
+            tapi aku akan selalu berusaha
+            menjadi lebih baik.
+            <br><br>
+            Jangan lupa bahagia, ya!
+            <br>
+            I Love You ❤️
+        </p>
+    </div>
+
+</div>
+
+<script>
+function bukaPesan() {
+    const pesan = document.getElementById("pesan");
+
+    pesan.style.display = "block";
+}
+
+// Animasi hati
+function buatHati() {
+    const hati = document.createElement("div");
+
+    hati.className = "floating-heart";
+    hati.innerHTML = ["❤️", "💕", "💗", "💖", "💘"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    hati.style.left = Math.random() * 100 + "vw";
+    hati.style.fontSize = (15 + Math.random() * 25) + "px";
+    hati.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(hati);
+
+    setTimeout(() => {
+        hati.remove();
+    }, 9000);
+}
+
+setInterval(buatHati, 400);
+</script>
+
+</body>
+</html>
